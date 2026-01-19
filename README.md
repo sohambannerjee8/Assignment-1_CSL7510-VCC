@@ -46,7 +46,7 @@ This repo assumes:
 
 Follow the full step-by-step deployment in:
 
-- `virtualbox-microservices-guide.md`
+- `virtualbox-microservices-guide.pdf`
 
 It includes:
 
@@ -60,6 +60,36 @@ It includes:
 
 ## Automated flow (`deploy_everything.sh`)
 
+### Where the script runs (important)
+
+`deploy_everything.sh` is meant to be executed on your **macOS host machine (your laptop)** from this repo directory.
+
+It **does not** create Ubuntu, **does not** create VMs, and **will not work on an “empty machine”** with no VMs / no network / no SSH access.
+
+### Mandatory manual steps (cannot be skipped)
+
+Before running the script, you **must** complete the VM provisioning steps from the manual PDF:
+
+- Follow **`virtualbox-microservices-guide.pdf`** through:
+  - **Step 1**: UTM Installation
+  - **Step 2**: Download Ubuntu Server ARM64
+  - **Step 3**: Network Configuration Overview (choose Bridged)
+  - **Step 4**: Create Virtual Machines (create all 4 VMs)
+  - **Step 5**: Ubuntu Server Installation (**install OpenSSH server** during setup)
+  - **Step 6**: Post-Installation Configuration (basic updates/tools)
+  - **Step 7**: Configure Static IP Addresses (set `.10/.11/.12/.13` exactly)
+
+After Step 7, verify from your Mac that you can SSH to all VMs (password `admin123`) and that hostnames match:
+
+```bash
+ssh admin_api@192.168.1.10 hostname
+ssh admin_database@192.168.1.11 hostname
+ssh admin_user@192.168.1.12 hostname
+ssh admin_order@192.168.1.13 hostname
+```
+
+Only once the above works, run the automated script.
+
 ### What it does
 
 `deploy_everything.sh` automates:
@@ -70,11 +100,18 @@ It includes:
 - deploying MongoDB, user-service, order-service, and Nginx gateway
 - running health checks and sample functional tests
 
-### Requirements (Mac)
+### Requirements (before you run it)
 
-- You must be connected to the same subnet as the VMs (example: Mac IP should be `192.168.1.x`).
-- VMs must already have the hardcoded IPs above.
-- `sshpass` and `jq` installed on macOS (script will install them via Homebrew if missing).
+- **On the VMs (pre-created)**:
+  - 4 Ubuntu Server VMs already created in UTM and booted
+  - SSH server installed and reachable on port `22`
+  - Static IPs configured exactly as in the table above
+  - Hostnames set to: `api-gateway`, `user-service`, `order-service`, `database`
+  - Users present: `admin_api`, `admin_user`, `admin_order`, `admin_database` with password `admin123`
+- **On the Mac (host)**:
+  - Connected to the same subnet as the VMs (example: Mac IP should be `192.168.1.x`)
+  - `sshpass` and `jq` available (script installs via Homebrew if missing)
+  - Run from the repo root: `cd ~/Downloads/Assignment_VLCC`
 
 ### Run (full deployment)
 
