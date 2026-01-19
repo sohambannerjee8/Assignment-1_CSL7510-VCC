@@ -2,7 +2,7 @@
 
 This repo contains:
 
-- **Manual implementation guide**: `virtualbox-microservices-guide.md` (UTM-focused for Apple Silicon; includes networking + architecture diagram + manual deployment steps)
+- **Manual implementation guide**: `virtualbox-microservices-guide.pdf` (UTM-focused for Apple Silicon; includes networking + architecture diagram + manual deployment steps)
 - **Automated deployment script**: `deploy_everything.sh` (installs prerequisites on VMs, deploys MongoDB + user-service + order-service + Nginx gateway, then runs health checks)
 
 ---
